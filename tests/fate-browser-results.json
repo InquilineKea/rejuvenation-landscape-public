@@ -1,0 +1,14 @@
+{
+  "first": {
+    "A": "47.83%",
+    "B": "99.33%",
+    "delta": "+51.50 pp"
+  },
+  "mobile": {
+    "scroll": 390,
+    "viewport": 390,
+    "columns": "324px"
+  },
+  "errors": [],
+  "checks": "initial result, map delta, 3 grids, eta=0, reset, click target, mobile, original index link"
+}

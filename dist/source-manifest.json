@@ -1,0 +1,10 @@
+{
+  "source": "https://rejuvenation-landscape.cloud.run/",
+  "retrieved_utc": "2026-12-28T07:38Z",
+  "source_status": "Recovered published client distribution; original TypeScript source and cloud deployment write access not established.",
+  "files": {
+    "index.html": "f97bc0b9e4c425a0c96e5afc8853eb3ce036b29b3d0050eceb92a23788549bfe",
+    "assets/index-DP1Xu2jk.js": "7322a81a9b90c357623d14ff70893b983f75d4fce0c16cfe1d2d6f7b467c5495",
+    "assets/index-Dg8naHoT.css": "fbd2e8dc199f4310b9c407dbfb28dc751f9afedf8f2629a9c500db2f1dea2ee5"
+  }
+}

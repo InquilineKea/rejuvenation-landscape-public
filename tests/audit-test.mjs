@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {defaults,presets,lifecycle,legacyLifecycle,potential,gradient,drift} from '../dist/engine.mjs';
+import {BENCHMARK,precisionChecks,auditState,convergence,sweep,pair} from '../dist/audit.mjs';
+const p={...defaults,...presets.find(s=>s.id==='aged_pretipping').params};
+for(const mode of ['architectural','biomarker','pulsed','sequential']){const a=lifecycle(p,mode),b=legacyLifecycle(p,mode);assert.deepEqual(a.series,b.series);assert.ok(a.diagnostics.massError<1e-10);assert.ok(a.diagnostics.negativeMass<1e-8);}
+const a=auditState(p);assert.ok(a.roots.length>=2);for(const r of a.roots)assert.ok(Math.hypot(...drift(r.x,r.y,p))<1e-7);assert.ok(a.potentialRoots.some(r=>r.driftResidual>.02));const e=precisionChecks();assert.ok(Math.abs(e.matchedFinalAdaptive.architectural-e.matchedFinalAdaptive.legacyArchitecturalYouth)>1e-4);assert.ok(e.anchorCheck.every(x=>x.xMinus===x.xPlus));
+for(const [x,y] of [[0,0],[.4,-.3],[-1,.8]]){const h=1e-5,g=gradient(x,y,p);assert.ok(Math.abs(g[0]-(potential(x+h,y,p)-potential(x-h,y,p))/(2*h))<1e-7);assert.ok(Math.abs(g[1]-(potential(x,y+h,p)-potential(x,y-h,p))/(2*h))<1e-7);}
+const c=convergence(p);assert.equal(c.length,3);const sw=sweep(p);assert.equal(sw.rows.length,33);assert.equal(sw.up.length,33);assert.equal(sw.down.length,33);assert.deepEqual(pair(p),pair(p));console.log(JSON.stringify({matched:e.matchedFinalAdaptive,roots:a.roots,potentialRoots:a.potentialRoots,convergence:c.map(r=>({grid:r.grid,arch:r.architectural.finalAdaptive,bio:r.biomarker.finalAdaptive,mass:r.architectural.diagnostics.massError})),scanStableCounts:sw.rows.map(r=>r.roots.filter(x=>x.kind==='stable').length)},null,2));

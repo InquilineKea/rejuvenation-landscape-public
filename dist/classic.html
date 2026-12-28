@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rejuvenation Landscape — Schrödinger Bridges Across Biological Tipping Points</title>
+  <meta name="description" content="Interactive 3D biological state landscape computing Schrödinger bridges, Count Bridges, tipping-point bifurcations, controllability Gramians, and post-intervention relapse dynamics grounded in Abudayyeh-Gootenberg lab research." />
+  <script type="module" crossorigin src="./assets/classic-reviewed.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dg8naHoT.css">
+</head>
+<body><div style="background:#13282e;color:#e7ffff;padding:12px 20px;font:14px system-ui">Exploratory model — all dynamic quantities are schematic, not measured human age or clinical forecasts. <a style="color:#55e9dc" href="./index.html">Open auditable 2D workbench</a>. The original WebGL view requires graphics support.</div>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>The Rejuvenation Landscape</h1>
+      <p class="brand-subtitle">Schrödinger Bridges Across Biological Tipping Points · Empirical Base: Abudayyeh–Gootenberg Lab</p>
+    </div>
+    <div class="central-question">
+      Can an intervention not only move cells back into a youthful state, but reshape their dynamical landscape so that they remain youthful and adaptive?
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-run-lifecycle" class="btn btn-primary" type="button" title="Run Baseline → Intervention → Withdrawal simulation live on the 3D surface">▶ Run Lifecycle</button>
+      <button id="btn-split-screen" class="btn" type="button" aria-pressed="false" title="Compare Biomarker Restoration vs Adaptive Regulatory Architecture Restoration side-by-side">Split-Screen</button>
+      <button id="btn-toggle-sim" class="btn" type="button">Pause</button>
+      <button id="btn-open-benchmarks" class="btn" type="button">Benchmarks <span id="badge-bm-count" class="prov-tag prov-hyp">checks</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT INTERACTIVE CONTROL RAIL -->
+    <aside class="controls-rail" aria-label="Dynamical and Empirical Controls">
+      <section class="rail-section">
+        <div class="rail-heading">
+          <span>Empirical &amp; State Presets</span>
+          <span class="prov-tag prov-emp">scHSCage</span>
+        </div>
+        <select id="preset-select" class="select-input" aria-label="Select scenario preset"></select>
+        <div id="preset-chips" class="preset-chips"></div>
+        <p id="preset-desc" class="preset-desc"></p>
+      </section>
+
+      <section class="rail-section">
+        <div class="rail-heading">
+          <span>Landscape Parameters</span>
+          <span class="prov-tag prov-hyp">Hypothetical</span>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-aging-pressure" class="slider-label">Aging Pressure (p) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-aging-pressure" class="slider-value">0.60</span>
+          </div>
+          <input id="slider-aging-pressure" type="range" min="0" max="1.35" step="0.01" value="0.60" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-homeostatic-feedback" class="slider-label">Homeostatic Feedback (h) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-homeostatic-feedback" class="slider-value">0.76</span>
+          </div>
+          <input id="slider-homeostatic-feedback" type="range" min="0.2" max="1.3" step="0.01" value="0.76" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-regulatory-plasticity" class="slider-label">Regulatory Plasticity (π) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-regulatory-plasticity" class="slider-value">0.56</span>
+          </div>
+          <input id="slider-regulatory-plasticity" type="range" min="0.1" max="1.1" step="0.01" value="0.56" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-stochastic-noise" class="slider-label">Stochastic Noise (D) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-stochastic-noise" class="slider-value">0.16</span>
+          </div>
+          <input id="slider-stochastic-noise" type="range" min="0.05" max="0.40" step="0.01" value="0.16" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-molecular-damage" class="slider-label">Molecular Damage (d) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-molecular-damage" class="slider-value">0.40</span>
+          </div>
+          <input id="slider-molecular-damage" type="range" min="0" max="1.0" step="0.01" value="0.40" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-pathway-interactions" class="slider-label">Pathway Interactions (γ) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-pathway-interactions" class="slider-value">0.45</span>
+          </div>
+          <input id="slider-pathway-interactions" type="range" min="0" max="1.1" step="0.01" value="0.45" />
+        </div>
+      </section>
+
+      <section class="rail-section">
+        <div class="rail-heading">
+          <span>Intervention Schedule</span>
+          <span class="prov-tag prov-hyp">Control</span>
+        </div>
+
+        <select id="select-intervention-mode" class="select-input" aria-label="Intervention modality">
+          <option value="architectural">Architectural Reprogramming (MEIS2-1 / NR1I3-7 / YWHAZ-1)</option>
+          <option value="biomarker">Biomarker-Only Push (16/43 Identity-Drift Class)</option>
+          <option value="sequential">Sequential: Damage-First → Epigenetic Priming</option>
+          <option value="pulsed">Cyclic Pulsed Partial Reprogramming</option>
+        </select>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-intervention-strength" class="slider-label">Intervention Strength (u) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-intervention-strength" class="slider-value">0.85</span>
+          </div>
+          <input id="slider-intervention-strength" type="range" min="0" max="1.2" step="0.01" value="0.85" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-intervention-timing" class="slider-label">Onset Timing (t_on) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-intervention-timing" class="slider-value">18</span>
+          </div>
+          <input id="slider-intervention-timing" type="range" min="5" max="60" step="1" value="18" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="slider-intervention-duration" class="slider-label">Duration (Δt_dur) <span class="prov-tag prov-hyp">HYP</span></label>
+            <span id="val-intervention-duration" class="slider-value">30</span>
+          </div>
+          <input id="slider-intervention-duration" type="range" min="6" max="55" step="1" value="30" />
+        </div>
+
+        <div style="display:flex; gap:6px; margin-top:2px;">
+          <button id="btn-seed-aged" class="btn btn-compact" type="button" style="flex:1; justify-content:center;">Seed Aged Cohort</button>
+          <button id="btn-reset-cam" class="btn btn-compact" type="button" style="flex:1; justify-content:center;">Reset Camera</button>
+        </div>
+      </section>
+
+      <div class="backend-note">
+        <span id="compute-backend">Probing compute…</span>
+        <span id="solver-timing">0 ms</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT VISUALIZATION STAGE -->
+    <div class="viz-stage">
+      <!-- PANEL 1: HERO 3D LANDSCAPE -->
+      <section id="panel-3d-landscape" class="panel-card landscape-panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span class="panel-num">01</span> Rotatable 3D State Landscape &amp; Stochastic Bridge Streams</h2>
+          <div class="panel-tools">
+            <span class="panel-meta">Drag to orbit · Scroll to zoom · Click manifold to seed 120 cells</span>
+            <select id="select-bridge-dir" class="select-input" style="width:auto; padding:3px 7px; font-size:0.7rem;" aria-label="Bridge direction filter">
+              <option value="both">Both Bridges</option>
+              <option value="forward">Forward Aging</option>
+              <option value="reverse">Reverse Rejuvenation</option>
+            </select>
+          </div>
+        </div>
+        <div id="landscape-viewport" class="landscape-viewport">
+          <div id="landscape-overlay" class="landscape-overlay"></div>
+          <div id="split-divider" class="split-divider"></div>
+          <div id="split-labels" class="split-labels">
+            <div class="split-pane-banner">
+              <strong style="color:#f26b3a;">Biomarker-Only Restoration</strong>
+              <span id="split-left-metric" style="font-family:var(--font-mono); color:#f5c3a8;">Clock ↓ · Relapse Risk High</span>
+            </div>
+            <div class="split-pane-banner">
+              <strong style="color:#22e59b;">Adaptive Regulatory Architecture</strong>
+              <span id="split-right-metric" style="font-family:var(--font-mono); color:#9ef7d4;">Barrier Rebuilt · Durable</span>
+            </div>
+          </div>
+          <div id="hover-readout" class="hover-readout">Hover manifold for potential U(x,y), HallmarkAge clock, and basin state</div>
+          <div id="lifecycle-bar" class="lifecycle-bar">
+            <span id="lifecycle-phase" style="color:var(--c-youth);">Steady State</span>
+            <span id="lifecycle-time">t = 0.0</span>
+            <span id="lifecycle-eta">η = 0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE TELEMETRY STRIP -->
+      <section class="metrics-strip" aria-label="Key Numerical Readouts">
+        <div class="metric-box">
+          <div class="metric-box-label">Surface clock proxy <span class="prov-tag prov-hyp">MODEL</span></div>
+          <div id="kpi-surface-age" class="metric-box-val">-- yr</div>
+          <div id="kpi-surface-sub" class="metric-box-sub">HallmarkAge / scHSCage</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Architecture proxy <span class="prov-tag prov-hyp">MODEL</span></div>
+          <div id="kpi-arch-age" class="metric-box-val">-- yr</div>
+          <div id="kpi-gap-sub" class="metric-box-sub">Gap: -- yr</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Forward / Rev KL Action</div>
+          <div id="kpi-kl-action" class="metric-box-val">-- / --</div>
+          <div id="kpi-w2-sub" class="metric-box-sub">W₂ = -- · E = --</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Barrier ΔU (Y→S)</div>
+          <div id="kpi-barrier" class="metric-box-val">--</div>
+          <div id="kpi-barrier-sub" class="metric-box-sub">S→Y: --</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Hysteresis Width</div>
+          <div id="kpi-hysteresis" class="metric-box-val">--</div>
+          <div id="kpi-irrev-sub" class="metric-box-sub">Reversible</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-box-label">Final adaptive fraction</div>
+          <div id="kpi-retention" class="metric-box-val">--%</div>
+          <div id="kpi-bio-relapse-sub" class="metric-box-sub">Bio-only: --%</div>
+        </div>
+      </section>
+
+      <!-- SYNCHRONIZED 6-PANEL SCIENTIFIC GRID (PANELS 2–7) -->
+      <div class="panels-grid">
+        <!-- PANEL 2 -->
+        <section id="panel-schrodinger-bridge" class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="panel-num">02</span> Schrödinger Bridge Currents</h2>
+            <div class="panel-tools">
+              <button id="btn-bridge-cont" class="btn btn-compact btn-active" type="button">Continuous 2D</button>
+              <button id="btn-bridge-count" class="btn btn-compact" type="button">Count Bridge</button>
+            </div>
+          </div>
+          <div class="panel-canvas-wrap">
+            <canvas id="canvas-bridge" class="panel-canvas"></canvas>
+          </div>
+          <div class="panel-footer">
+            <span id="meta-bridge-fwd">Fwd aging: amber→crimson</span>
+            <span id="meta-bridge-rev">Rev rejuv: crimson→emerald</span>
+          </div>
+        </section>
+
+        <!-- PANEL 3 -->
+        <section id="panel-tipping-point" class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="panel-num">03</span> Tipping-Point &amp; Hysteresis</h2>
+            <span id="meta-bif-status" class="panel-meta">F₁ / F₂ folds</span>
+          </div>
+          <div class="panel-canvas-wrap">
+            <canvas id="canvas-bifurcation" class="panel-canvas"></canvas>
+          </div>
+          <div class="panel-footer">
+            <span>● Stable attractor · ○ Saddle</span>
+            <span id="meta-bif-range">p ∈ [-0.15, 1.45]</span>
+          </div>
+        </section>
+
+        <!-- PANEL 4 -->
+        <section id="panel-gramian" class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="panel-num">04</span> Controllability Gramian W_c(T)</h2>
+            <span id="meta-gram-cond" class="panel-meta">κ = --</span>
+          </div>
+          <div class="panel-canvas-wrap">
+            <canvas id="canvas-gramian" class="panel-canvas"></canvas>
+          </div>
+          <div class="panel-footer">
+            <span>Gauss–Legendre 24-pt · 5 modes</span>
+            <span id="meta-gram-top">Top accessible: --</span>
+          </div>
+        </section>
+
+        <!-- PANEL 5 -->
+        <section id="panel-resilience" class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="panel-num">05</span> Resilience &amp; Escape Dashboard</h2>
+            <span id="meta-res-state" class="panel-meta">Live cohort</span>
+          </div>
+          <div class="resilience-body">
+            <div class="res-kpis">
+              <div class="res-kpi">
+                <div class="res-kpi-lbl">Recovery τ_rec</div>
+                <div id="res-recovery" class="res-kpi-val" style="color:var(--c-youth);">--</div>
+              </div>
+              <div class="res-kpi">
+                <div class="res-kpi-lbl">Peak Amp G_max</div>
+                <div id="res-amp" class="res-kpi-val" style="color:var(--c-low);">--</div>
+              </div>
+              <div class="res-kpi">
+                <div class="res-kpi-lbl">Escape proxy P(100)</div>
+                <div id="res-escape" class="res-kpi-val" style="color:var(--c-sen);">--%</div>
+              </div>
+            </div>
+            <div class="res-amp-wrap">
+              <canvas id="canvas-amplification" class="panel-canvas"></canvas>
+            </div>
+            <div class="pop-bars">
+              <div id="pop-bar-track" class="pop-bar-track"></div>
+              <div id="pop-legend" class="pop-legend"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 6 -->
+        <section id="panel-cost-surface" class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="panel-num">06</span> Intervention Cost Surface</h2>
+            <select id="select-cost-seq" class="select-input" style="width:auto; padding:2px 6px; font-size:0.68rem;" aria-label="Temporal sequencing protocol">
+              <option value="architectural">Simultaneous</option>
+              <option value="sequential">Damage-First → Epi</option>
+              <option value="epi_first">Epi-First → Damage</option>
+              <option value="pulsed">Pulsed Partial</option>
+            </select>
+          </div>
+          <div class="panel-canvas-wrap">
+            <canvas id="canvas-cost" class="panel-canvas" style="cursor:crosshair;" title="Click to apply optimal dose combination"></canvas>
+          </div>
+          <div class="panel-footer">
+            <span>Click surface to apply dose</span>
+            <span id="meta-cost-opt">Opt: u_epi=--, u_dmg=--</span>
+          </div>
+        </section>
+
+        <!-- PANEL 7 -->
+        <section id="panel-post-intervention" class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title"><span class="panel-num">07</span> Post-Intervention Dynamics</h2>
+            <span id="meta-post-verdict" class="panel-meta">Arch vs Bio-Only</span>
+          </div>
+          <div class="panel-canvas-wrap">
+            <canvas id="canvas-post" class="panel-canvas"></canvas>
+          </div>
+          <div class="panel-footer">
+            <span style="color:#22e59b;">— Arch. adaptive retention</span>
+            <span style="color:#f26b3a;">-- Bio-only relapse · <span style="color:#19d3da;">··· η memory</span></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- HALLMARKAGE 5-MODULE BAR -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title">Illustrative hallmark probabilities <span class="prov-tag prov-hyp">MODEL</span></h2>
+          <span class="panel-meta">Probability of aged/dysfunctional hallmark state p(h_k = 1 | x, y) across live cohort mean</span>
+        </div>
+        <div id="hallmark-strip" class="hallmark-strip"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- EMPIRICAL FOUNDATION & VALIDATION BENCHMARKS MODAL -->
+  <div id="modal-benchmarks" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-bm-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-bm-title">Original numerical self-checks and source references</h2>
+        <button id="btn-close-benchmarks" class="btn btn-compact" type="button">Close</button>
+      </div>
+      <div id="bm-summary" style="font-size:0.78rem; color:var(--text-secondary);">Running verification…</div>
+      <div id="bm-list" class="bm-list"></div>
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <h3 style="margin:0 0 8px; font-size:0.86rem; color:var(--text-primary);">Source references from the original app (implementation not independently validated)</h3>
+        <div id="paper-list" class="paper-list"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
