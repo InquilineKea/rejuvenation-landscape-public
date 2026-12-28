@@ -31,3 +31,11 @@ Browser automation: serve dist on port 19002 and start Chrome with remote debugg
 ## Public edition
 
 This repository is a clean, independently initialized public distribution, containing only the previously publicly served client runtime, model code, synthetic numerical examples, documentation and public test artifacts. It is not a copy of private project history or any personal health data. GitHub Actions validates numerical checks and publishes the `dist` folder.
+
+## Matched-exposure schedule and continuous-residence lab
+
+[Open the timing and durability workbench](https://inquilinekea.github.io/rejuvenation-landscape-public/schedule.html). Compare untreated, early, late and evenly spaced rectangular control signals over a common treatment window and common follow-up. Early/late/spaced arms have exactly equal amplitude × on-time. The recovered drift is evaluated with time-dependent active control and analytic on/off memory updates, preserving the legacy .28 effective flux-time multiplier. Midpoint memory and positive upwind discretization conserve main population mass without clipping or renormalization. A separate conditional cohort begins with the mass in A at common withdrawal; outgoing hops from A remove retained mass, so continuous residence is distinct from eventual occupancy. It is not a mortality model.
+
+In the default hypothetical scenario (31×31, 0.5 macro step, 6.8 exposure), untreated final adaptive occupancy is 1.69%; the three treated schedules all end near 98.92% but continuous A residence conditional on being there at withdrawal is 58.75%, 60.12% and 58.78% respectively. Near-identical end occupancy must not be used to assert a preferred timing. The original off-decay rate .000008 is unusually slow and unmeasured; explicit sensitivity and biomarker-only mode allow challenge. All values are dimensionless model quantities, not medical doses, measured cells or forecasts.
+
+`node tests/schedule-test.mjs` verifies exposure conservation and schedule coverage across parameter values, analytic-memory composition, zero-dose identity, nonnegative mass, conservation, monotone retention and biomarker memory absence. `node tests/schedule-browser-test.mjs` tests interactions, refinement, no-memory mode, home route and mobile layout using its own Chrome CDP tab. The Pages workflow includes the numerical test.
